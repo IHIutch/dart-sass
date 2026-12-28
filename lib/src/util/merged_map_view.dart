@@ -46,9 +46,7 @@ final class MergedMapView<K, V>(Iterable<Map<K, V>> maps)
     for (var map in maps) {
       if (map is MergedMapView<K, V>) {
         // Flatten nested merged views to avoid O(depth) overhead.
-        for (var child in map._mapsByKey.values) {
-          setAll(_mapsByKey, child.keys, child);
-        }
+        _mapsByKey.addAll(map._mapsByKey);
       } else {
         setAll(_mapsByKey, map.keys, map);
       }
